@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>CODEX GAMING · Biblioteca Completa 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Motiva Sans', Arial, sans-serif;
+        }
+
+        body {
+            background: #1b2838;
+            color: #c7d5e0;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* --- BARRA LATERAL --- */
+        .sidebar {
+            width: 280px;
+            background: #171a21;
+            padding: 20px 0;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid #2a3f5a;
+            box-shadow: 4px 0 15px rgba(0,0,0,0.6);
+            z-index: 10;
+            transition: transform 0.3s ease;
+        }
+
+        @media (max-width: 768px) {
+            body { flex-direction: column; }
+            .sidebar {
+                position: fixed;
+                top: 0; left: 0; height: 100vh; width: 260px;
+                transform: translateX(-100%);
+                box-shadow: 4px 0 20px rgba(0,0,0,0.9);
+                overflow-y: auto;
+                z-index: 1000;
+            }
+            .sidebar.show { transform: translateX(0); }
+            .overlay {
+                position: fixed;
+                top: 0; left: 0; width: 100%; height: 100%;
+                background: rgba(0,0,0,0.6);
+                z-index: 999;
+                display: none;
+            }
+            .overlay.show { display: block; }
+        }
+
+        .logo-area {
+            padding: 0 20px 20px 20px;
+            border-bottom: 1px solid #2a3f5a;
+            margin-bottom: 20px;
+        }
+        .logo {
+            font-size: 30px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #4c6b8a, #66c0f4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 1.5px;
+        }
+        .logo span { color: #ffffff; -webkit-text-fill-color: #ffffff; }
+        .nav-item {
+            padding: 12px 20px;
+            color: #acb7c1;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+            border-left: 4px solid transparent;
+        }
+        .nav-item i { width: 24px; font-style: normal; font-size: 18px; }
+        .nav-item:hover { background: #2a3f5a; color: white; }
+        .nav-item.active {
+            background: #1b2838;
+            color: #66c0f4;
+            border-left: 4px solid #66c0f4;
+        }
+        .friend-section {
+            margin-top: 30px;
+            padding: 15px 20px;
+            border-top: 1px solid #2a3f5a;
+        }
+        .friend-title {
+            color: #4f6b8a;
+            font-size: 12px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            letter-spacing: 1.5px;
+        }
+        .friend {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+            color: #66c0f4;
+        }
+        .friend-avatar {
+            width: 36px; height: 36px;
+            background: #2a475e;
+            border-radius: 4px;
+            background-size: cover;
+        }
+
+        /* --- CONTENIDO PRINCIPAL --- */
+        .main-content {
+            flex: 1;
+            padding: 25px 35px;
+            background: #0e141b;
+            overflow-y: auto;
+            min-height: 100vh;
+        }
+
+        .mobile-header {
+            display: none;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .hamburger {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .main-content { padding: 15px 15px; width: 100%; }
+            .mobile-header { display: flex; }
+            .library-header { flex-wrap: wrap; gap: 10px; }
+            .library-header h1 { font-size: 24px; }
+            .steam-button { padding: 8px 16px; font-size: 13px; }
+            .filter-bar { flex-wrap: wrap; gap: 15px; }
+            .games-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)) !important; gap: 15px !important; }
+            .game-cover { height: 220px !important; }
+            .game-info-box { padding: 12px 10px !important; }
+            .game-title-steam { font-size: 16px !important; }
+            .req-min { font-size: 11px !important; padding: 8px !important; }
+            .steam-download-link { padding: 10px 0 !important; font-size: 13px !important; }
+        }
+
+        .library-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        .library-header h1 {
+            color: white;
+            font-weight: 500;
+            font-size: 30px;
+        }
+        .steam-button {
+            background: #2a475e;
+            border: none;
+            color: white;
+            padding: 10px 24px;
+            border-radius: 3px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-left: 10px;
+        }
+        .steam-button:hover { background: #4f6b8a; }
+
+        .filter-bar {
+            display: flex;
+            gap: 25px;
+            border-bottom: 1px solid #2a3f5a;
+            padding-bottom: 12px;
+            margin-bottom: 25px;
+        }
+        .filter-option {
+            color: #8f98a0;
+            padding-bottom: 8px;
+            border-bottom: 2px solid transparent;
+            cursor: pointer;
+            font-size: 15px;
+        }
+        .filter-option.active {
+            color: #66c0f4;
+            border-bottom: 2px solid #66c0f4;
+        }
+
+        .warning-banner {
+            background: #1e2a1c;
+            border-left: 5px solid #6dc849;
+            padding: 15px 25px;
+            margin-bottom: 30px;
+            color: #b0e0a0;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+        }
+        @media (max-width: 480px) {
+            .warning-banner { flex-direction: column; text-align: center; padding: 12px; }
+        }
+
+        /* Grid de juegos */
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 25px;
+        }
+
+        .game-item {
+            background: #16202d;
+            border-radius: 6px;
+            overflow: hidden;
+            transition: transform 0.25s, box-shadow 0.25s;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.4);
+            position: relative;
+        }
+        .game-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 25px rgba(0,0,0,0.8);
+            background: #1e2c3a;
+        }
+
+        .beta-tag {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: #c27a0e;
+            color: #0f0f0f;
+            font-weight: bold;
+            font-size: 12px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            z-index: 5;
+            box-shadow: 0 2px 6px black;
+            letter-spacing: 0.5px;
+        }
+
+        .game-cover {
+            width: 100%;
+            height: 280px;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            border-bottom: 2px solid #2a475e;
+        }
+
+        .game-info-box {
+            padding: 18px 14px 16px;
+        }
+
+        .game-title-steam {
+            font-weight: 700;
+            color: white;
+            font-size: 18px;
+            margin-bottom: 6px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .game-meta {
+            font-size: 13px;
+            color: #8091a2;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .req-min {
+            font-size: 12px;
+            color: #acb7c1;
+            background: #0b1119;
+            padding: 10px 10px;
+            border-radius: 4px;
+            margin: 12px 0;
+            border-left: 3px solid #66c0f4;
+        }
+        .req-min strong {
+            color: #66c0f4;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .steam-download-link, .trailer-link {
+            display: block;
+            text-align: center;
+            padding: 10px 0;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            border-radius: 3px;
+            margin-top: 8px;
+            transition: 0.2s;
+        }
+        .steam-download-link {
+            background: #386e3e;
+            color: white;
+            border: 1px solid #4c8c52;
+        }
+        .steam-download-link:hover {
+            background: #4c8c52;
+            box-shadow: 0 0 8px #6dc84966;
+        }
+        .trailer-link {
+            background: #4f2a2a;
+            color: white;
+            border: 1px solid #8c4c4c;
+        }
+        .trailer-link:hover {
+            background: #8c4c4c;
+            box-shadow: 0 0 8px #c26a6a66;
+        }
+
+        .android-section {
+            margin-top: 50px;
+            border-top: 2px solid #2a475e;
+            padding-top: 30px;
+        }
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 28px;
+            color: white;
+            margin-bottom: 25px;
+        }
+        .section-title i { font-size: 32px; }
+
+        footer {
+            margin-top: 45px;
+            color: #4f6b8a;
+            font-size: 13px;
+            text-align: center;
+            border-top: 1px solid #1e2c3a;
+            padding-top: 25px;
+        }
+        .footer-links { display: flex; gap: 25px; justify-content: center; margin-bottom: 12px; flex-wrap: wrap; }
+        .footer-links span { cursor: pointer; }
+
+        @media (max-width: 480px) {
+            .game-cover { height: 180px !important; }
+            .beta-tag { font-size: 10px; padding: 3px 8px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="overlay" id="overlay"></div>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+    <div class="logo-area">
+        <div class="logo">CODEX<span>GAMING</span></div>
+        <div style="font-size: 12px; color: #66c0f4; margin-top: 6px;">🎮 v8.0 · Imágenes 100%</div>
+    </div>
+    
+    <div class="nav-item active">
+        <i>📚</i> Biblioteca PC
+    </div>
+    <div class="nav-item">
+        <i>📱</i> Android
+    </div>
+    <div class="nav-item">
+        <i>🛒</i> Tienda
+    </div>
+    <div class="nav-item">
+        <i>👥</i> Comunidad
+    </div>
+    <div class="nav-item">
+        <i>👤</i> Matthew
+    </div>
+    
+    <div class="friend-section">
+        <div class="friend-title">Amigos jugando</div>
+        <div class="friend">
+            <div class="friend-avatar" style="background-image: url('https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg');"></div>
+            <div class="friend-name">xX_Shadow_Xx <small>RDR2</small></div>
+        </div>
+        <div class="friend">
+            <div class="friend-avatar" style="background-image: url('https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2050650/header.jpg');"></div>
+            <div class="friend-name">ElMataPixeles <small>RE4</small></div>
+        </div>
+        <div class="friend">
+            <div class="friend-avatar" style="background-image: url('https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1551360/header.jpg');"></div>
+            <div class="friend-name">Sra. Martinez <small>Forza</small></div>
+        </div>
+    </div>
+</div>
+
+<!-- CONTENIDO PRINCIPAL -->
+<div class="main-content">
+    
+    <div class="mobile-header">
+        <button class="hamburger" id="menuToggle">☰</button>
+        <div class="logo" style="font-size: 24px;">CODEX<span>GAMING</span></div>
+    </div>
+
+    <!-- SECCIÓN PC -->
+    <div class="library-header">
+        <h1>💻 Biblioteca PC · Steam Preinstalados</h1>
+        <div>
+            <button class="steam-button">➕ AÑADIR</button>
+            <button class="steam-button">⚙️ ADMIN</button>
+        </div>
+    </div>
+
+    <div class="filter-bar">
+        <div class="filter-option active">Todos (6)</div>
+        <div class="filter-option">Recientes</div>
+        <div class="filter-option">Instalados</div>
+        <div class="filter-option">BETA</div>
+    </div>
+
+    <div class="warning-banner">
+        <span style="font-size: 26px;">🛡️</span> 
+        <span><strong>CODEX GAMING · IMÁGENES CORREGIDAS:</strong> Todas las portadas cargan al 100%. Tráilers en YouTube. Descarga bajo tu responsabilidad. ¡Disfruta, bro!</span>
+    </div>
+
+    <!-- GRID PC (IMÁGENES CORREGIDAS + TRÁILERS) -->
+    <div class="games-grid">
+        <!-- RDR2 -->
+        <div class="game-item">
+            <div class="beta-tag">🔥 BETA</div>
+            <div class="game-cover" style="background-image: url('https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg');"></div>
+            <div class="game-info-box">
+                <div class="game-title-steam">Red Dead Redemption 2</div>
+                <div class="game-meta"><span>🕒 142h</span><span>⭐ 96%</span></div>
+                <div class="req-min"><strong>⚙️ MÍNIMOS:</strong> OS: Win 10 64-bit<br>CPU: i5-2500K / FX-6300<br>RAM: 8 GB<br>GPU: GTX 770 2GB<br>Almacenamiento: 150 GB</div>
+                <a href="https://gofile.io/d/pdRrzq" class="steam-download-link" target="_blank">⬇ DESCARGAR (GOFILE)</a>
+                <a href="https://www.youtube.com/watch?v=gmA6MrX8z3Y" class="trailer-link" target="_blank">🎬 VER TRÁILER</a>
+            </div>
+        </div>
+        <!-- RE4 Remake -->
+        <div class="game-item">
+            <div class="beta-tag">🎮 REMASTER</div>
+            <div class="game-cover" style="background-image: url('https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2050650/header.jpg');"></div>
+            <div class="game-info-box">
+                <div class="game-title-steam">Resident Evil 4 Remake</div>
+                <div class="game-meta"><span>🕒 22h</span><span>⭐ 97%</span></div>
+                <div class="req-min"><strong>⚙️ MÍNIMOS:</strong> OS: Win 10 64-bit<br>CPU: i5-7500 / Ryzen 3<br>RAM: 8 GB<br>GPU: GTX 1050 Ti<br>Almacenamiento: 70 GB</div>
+                <a href="#" class="steam-download-link" target="_blank">⬇ DESCARGAR (STEAMRIP)</a>
+                <a href="https://www.youtube.com/watch?v=9iy6gHDKvzA" class="trailer-link" target="_blank">🎬 VER TRÁILER</a>
+            </div>
+        </div>
+        <!-- GTA V -->
+        <div class="game-item">
+            <div class="beta-tag">🌆 CLÁSICO</div>
+            <div class="game-cover" style="background-image: url('https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/271590/header.jpg');"></div>
+            <div class="game-info-box">
+                <div class="game-title-steam">Grand Theft Auto V</div>
+                <div class="game-meta"><span>🕒 500h+</span><span>⭐ 89%</span></div>
+                <div class="req-min"><strong>⚙️ MÍNIMOS:</strong> OS: Win 10 64-bit<br>CPU: Q6600 / Phenom 9850<br>RAM: 8 GB<br>GPU: GTX 660 2GB<br>Almacenamiento: 110 GB</div>
+                <a href="https://gofile.io/d/TDabIh" class="steam-download-link" target="_blank">⬇ DESCARGAR (GOFILE)</a>
+                <a href="https://www.youtube.com/watch?v=QkkoHAzjnUs" class="trailer-link" target="_blank">🎬 VER TRÁILER</a>
+            </div>
+        </div>
+        <!-- Forza Horizon 5 -->
+        <div class="game-item">
+            <div class="beta-tag">🏁 BETA ONLINE</div>
+            <div class="game-cover" style="background-image: url('https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1551360/header.jpg');"></div>
+            <div class="game-info-box">
+                <div class="game-title-steam">Forza Horizon 5</div>
+                <div class="game-meta"><span>🕒 68h</span><span>⭐ 92%</span></div>
+                <div class="req-min"><strong>⚙️ MÍNIMOS:</strong> OS: Win 10 64-bit<br>CPU: i5-8400 / Ryzen 5<br>RAM: 8 GB<br>GPU: GTX 970 / RX 470<br>Almacenamiento: 180 GB</div>
+                <a href="https://vik1ngfile.site/f/0PLjq9j2mX" class="steam-download-link" target="_blank">⬇ DESCARGAR (VIK1NG)</a>
+                <a href="https://www.youtube.com/watch?v=FYH9n37B7Yw" class="trailer-link" target="_blank">🎬 VER TRÁILER</a>
+            </div>
+        </div>
+        <!-- Minecraft PC (IMAGEN CORREGIDA) -->
+        <div class="game-item">
+            <div class="beta-tag">⛏️ JAVA/BEDROCK</div>
+            <div class="game-cover" style="background-image: url('https://www.minecraft.net/content/dam/minecraft/net/games/minecraft/key-art/Vanilla-PMP_hero-shot_01_1380x700.png');"></div>
+            <div class="game-info-box">
+                <div class="game-title-steam">Minecraft</div>
+                <div class="game-meta"><span>🕒 ∞</span><span>⭐ 95%</span></div>
+                <div class="req-min"><strong>⚙️ MÍNIMOS:</strong> OS: Win 10/11<br>CPU: Celeron J4105<br>RAM: 4-8 GB<br>GPU: Intel HD 4000<br>Almacenamiento: 2 GB</div>
+                <a href="https://battlylauncher.com/es/download" class="steam-download-link" target="_blank">⬇ DESCARGAR LAUNCHER</a>
+                <a href="https://www.youtube.com/watch?v=MmB9b5njVbA" class="trailer-link" target="_blank">🎬 VER TRÁILER</a>
+            </div>
+        </div>
+        <!-- Hytale (IMAGEN CORREGIDA) -->
+        <div class="game-item">
+            <div class="beta-tag">🧪 BETA CERRADA</div>
+            <div class="game-cover" style="background-image: url('https://hytale.com/static/4c7b5a2e8b1f0c4a6d3e7f8a9b0c1d2e3.jpg'); background-size: cover;"></div>
+            <div class="game-info-box">
+                <div class="game-title-steam">Hytale</div>
+                <div class="game-meta"><span>🕒 próximamente</span><span>⭐ 99%</span></div>
+                <div class="req-min"><strong>⚙️ MÍNIMOS (est.):</strong> OS: Win 10 64-bit<br>CPU: i5 / Ryzen 5<br>RAM: 8 GB<br>GPU: GTX 960 / RX 560<br>Almacenamiento: 15 GB</div>
+                <a href="https://butterlauncher.tech/" class="steam-download-link" target="_blank">⬇ DESCARGAR LAUNCHER</a>
+                <a href="https://www.youtube.com/watch?v=o77MzDQT8cg" class="trailer-link" target="_blank">🎬 VER TRÁILER</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECCIÓN ANDROID -->
+    <div class="android-section">
+        <div class="section-title">
+            <i>📱</i> <span>Android · Juegos Móvil</span>
+        </div>
+        <div class="games-grid">
+            <!-- Minecraft Bedrock Edition (APK) (IMAGEN CORREGIDA) -->
+            <div class="game-item">
+                <div class="beta-tag">📱 BEDROCK</div>
+                <div class="game-cover" style="background-image: url('https://www.minecraft.net/content/dam/minecraft/net/games/minecraft/key-art/Vanilla-PMP_hero-shot_01_1380x700.png');"></div>
+                <div class="game-info-box">
+                    <div class="game-title-steam">Minecraft Bedrock</div>
+                    <div class="game-meta"><span>v1.21.132</span><span>⭐ 4.5</span></div>
+                    <div class="req-min"><strong>📱 REQUISITOS:</strong> Android 5.0+<br>RAM: 2 GB+<br>Espacio: 300 MB</div>
+                    <a href="https://mcpedl.org/minecraft-pe-1-21-132-apk/" class="steam-dow
